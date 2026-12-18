@@ -4,27 +4,27 @@ import com.devsuperior.dsmeta.projections.SumaryProjection;
 
 public class SalesSumaryDto {
 
-    private String name;
-    private Double soma;
+    private String sellerName;
+    private Double total;
 
     public SalesSumaryDto(SumaryProjection sumaryProjection) {
-        name = sumaryProjection.getName();
-        soma= sumaryProjection.getSoma();
+        sellerName = sumaryProjection.getName();
+        total= sumaryProjection.getSoma();
     }
 
-    public String getName() {
-        return name;
+    public String getSellerName() {
+        return sellerName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setSellerName(String name) {
+        this.sellerName = name;
     }
 
-    public Double getSoma() {
-        return soma;
+    public Double getTotal() {
+        return total;
     }
 
-    public void setSoma(Double soma) {
-        this.soma = soma;
+    public void setTotal(Double soma) {
+        this.total = soma;
     }
 }

@@ -9,16 +9,14 @@ public class SaleDto {
     private Long id;
     private Double amount;
     private LocalDate date;
-    private String name;
+    private String sellerName;
 
     public SaleDto(ReportProjection reportProjection) {
         id = reportProjection.getId();
         amount = reportProjection.getAmount();
         date = reportProjection.getDate();
-        name = reportProjection.getName();
+        sellerName = reportProjection.getName();
     }
-
-
 
     public Long getId() {
         return id;
@@ -32,7 +30,7 @@ public class SaleDto {
         return date;
     }
 
-    public String getName() {
-        return name;
+    public String getSellerName() {
+        return sellerName;
     }
 }

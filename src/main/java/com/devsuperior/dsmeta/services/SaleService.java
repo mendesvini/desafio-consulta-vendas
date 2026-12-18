@@ -38,16 +38,16 @@ public class SaleService {
         LocalDate inicial;
         LocalDate finalDate;
 
-        if (data_inicial == null || data_inicial.isBlank()) {
-            inicial = LocalDate.now().minusYears(1);
-        } else {
-            inicial = LocalDate.parse(data_inicial);
-        }
-
         if (datafinal == null || datafinal.isBlank()) {
             finalDate = LocalDate.now();
         } else {
             finalDate = LocalDate.parse(datafinal);
+        }
+
+        if (data_inicial == null || data_inicial.isBlank()) {
+            inicial = finalDate.minusYears(1);
+        } else {
+            inicial = LocalDate.parse(data_inicial);
         }
 
 
@@ -61,16 +61,16 @@ public class SaleService {
         LocalDate inicial;
         LocalDate finalDate;
 
-        if (data_inicial == null || data_inicial.isBlank()) {
-            inicial = LocalDate.now().minusYears(1);
-        }else{
-            inicial = LocalDate.parse(data_inicial);
-        }
-
         if (datafinal == null || datafinal.isBlank()) {
             finalDate = LocalDate.now();
         }else {
             finalDate = LocalDate.parse(datafinal);
+        }
+
+        if (data_inicial == null || data_inicial.isBlank()) {
+            inicial = finalDate.minusYears(1);
+        }else{
+            inicial = LocalDate.parse(data_inicial);
         }
 
         List<SumaryProjection> sumaries = repository.searchSaleByDate(inicial, finalDate);
